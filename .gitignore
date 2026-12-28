@@ -1,0 +1,50 @@
+# ==============================================================================
+# QuickFixHub - .gitignore for Git & GitHub
+# ==============================================================================
+
+# Confidential & Local Credentials
+**/application-local.properties
+**/db.properties
+**/database.properties
+**/local.properties
+**/secrets.properties
+**/credentials.properties
+*.secret
+*.key
+.env
+.env.local
+
+# Backend (Maven / Spring Boot)
+backend/target/
+backend/uploads/
+uploads/
+target/
+*.jar
+*.war
+*.class
+
+# Frontend (Node / Vite / React)
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# IDE & Editor Metadata
+.classpath
+.project
+.settings/
+.springBeans
+.factorypath
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+
+# OS & Logs
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
