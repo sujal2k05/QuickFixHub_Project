@@ -139,6 +139,27 @@ Frontend runs on `http://localhost:5173` and proxies `/api/*` requests to `http:
 | Orders | `PUT /api/orders/{id}/invoice` | Edit itemized invoice, discount, GST/tax, notes & payment status (provider/admin) |
 | Orders | `GET /api/orders/{id}/invoice` | Download Invoice PDF for a completed order |
 | Uploads | `GET /api/uploads/{filename}` | Serve uploaded booking photos |
+
+---
+
+## Deployment
+
+### Option A: Cloud (Free/Low-Cost Stack)
+1. **MySQL Database** (Railway / Aiven / TiDB Cloud): Create `quickfixhub_db` and note the JDBC URL, username, and password.
+2. **Backend (Render or Railway)** — Deploy `backend/` using [backend/Dockerfile](backend/Dockerfile) with environment variables:
+   - `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD` (use a strong password)
+   - `CORS_ORIGINS=https://your-frontend.vercel.app`
+   - `COOKIE_SAME_SITE=none` and `COOKIE_SECURE=true` (required for cross-domain session cookies over HTTPS)
+   - Attach a persistent disk mounted at `/app/uploads` so uploaded photos survive restarts.
+3. **Frontend (Vercel)** — Import the repo with Root Directory set to `frontend`, Framework `Vite`, and environment variable:
+   - `VITE_API_BASE_URL=https://your-backend-url`
+
+### Option B: Docker Compose (Single Server / Local)
+```bash
+DB_PASSWORD=your_strong_password ADMIN_PASSWORD=your_admin_password docker compose up --build -d
+```
+Opens the app at `http://localhost` (nginx proxies `/api` to Spring Boot).
 | Admin | `POST /api/admin/login` | Admin sign in |
 | Admin | `GET /api/admin/dashboard` | Live platform analytics counts |
 | Admin | `GET /api/admin/providers?status=` | List providers (optional status filter) |

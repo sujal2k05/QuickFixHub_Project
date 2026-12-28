@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveAssetUrl } from '../services/api';
 
 export default function PhotoPreviewModal({ title, imageUrl, orderId, onClose }) {
   return (
@@ -21,7 +22,7 @@ export default function PhotoPreviewModal({ title, imageUrl, orderId, onClose })
         </div>
         <div style={{ padding: '1.25rem', background: 'var(--sand-soft)', textAlign: 'center' }}>
           <img
-            src={imageUrl}
+            src={resolveAssetUrl(imageUrl)}
             alt={title}
             style={{
               maxWidth: '100%',
